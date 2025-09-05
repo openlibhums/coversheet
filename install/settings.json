@@ -1,0 +1,32 @@
+[
+  {
+    "group": {
+      "name": "plugin:coversheet"
+    },
+    "setting": {
+      "description": "Enable coversheet upload for this journal.",
+      "is_translatable": true,
+      "name": "enable_coversheet_upload",
+      "pretty_name": "Enable Coversheet Upload (PLUGIN)",
+      "type": "boolean"
+    },
+    "value": {
+      "default": false
+    }
+  },
+  {
+    "group": {
+      "name": "plugin:coversheet"
+    },
+    "setting": {
+      "description": "Text displayed above the coversheet upload block",
+      "is_translatable": true,
+      "name": "coversheet_text",
+      "pretty_name": "Coversheet Text (PLUGIN)",
+      "type": "char"
+    },
+    "value": {
+      "default": "Upload a coversheet for your article."
+    }
+  }
+]

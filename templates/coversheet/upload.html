@@ -1,0 +1,83 @@
+<div class="title-area">
+    <h2>{% trans 'Cover Sheet' %}</h2>
+</div>
+<div class="row expanded">
+    <div class="large-3 columns">
+        <a href="#" data-open="coversheet" class="button success" name="data"><i class="fa fa-upload">
+            &nbsp;</i>{% trans "Upload" %}
+        </a>
+    </div>
+    <div class="large-9 columns col-md-offset-1">
+        <table class="scroll small">
+            <tr>
+                <th>{% trans "Label" %}</th>
+                <th>{% trans "File Name" %}</th>
+                <th></th>
+            </tr>
+            <form method="POST">
+                {% csrf_token %}
+                {% for coversheet in coversheets %}
+                    <tr>
+                        <td>{{ coversheet.file.label }}</td>
+                        <td>{{ coversheet.file }}</td>
+                        <td>
+                            <button name="delete" type="submit" value="{{ coversheet.file.pk }}"><i
+                                    class="fa fa-trash"></i></button>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="3">{% trans "No files uploaded" %}</td>
+                    </tr>
+                {% endfor %}
+            </form>
+        </table>
+    </div>
+</div>
+
+
+{% load foundation %}
+{% load i18n %}
+
+<div class="small reveal" id="coversheet" data-reveal>
+    <div class="card">
+        <div class="card-divider">
+            <h5>
+                <span class="fa fa-upload"></span>
+                {% trans "Add New File" %}
+            </h5>
+        </div>
+        <div class="card-section">
+            <div>
+              <p>{{ coversheet_text }}</p>
+            </div>
+            <form method="POST" enctype="multipart/form-data" action="{% url 'coversheet_upload' article.pk %}">
+                {% csrf_token %}
+                <div class="row">
+                    <div class="large-12 columns">
+                        <input
+                            name="file"
+                            type="file"
+                            class="filestyle"
+                            data-placeholder="No file"
+                            data-buttonname="btn-primary">
+                    </div>
+                </div>
+                {{ coversheet_form|foundation }}
+                <button
+                    type="submit"
+                    name="coversheet"
+                    class="success button">
+                    {% trans 'Add File' %}
+                </button>
+                <button
+                    class="close-button"
+                    data-close=""
+                    aria-label="Close reveal"
+                    type="button">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
