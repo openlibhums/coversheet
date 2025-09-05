@@ -5,7 +5,7 @@ from django.contrib.auth.decorators import login_required
 from submission import models, forms, decorators
 from core import files
 from plugins.coversheet.models import Coversheet
-from security.decorators import article_is_not_submitted, user_can_edit_article, submission_authorised
+from security.decorators import article_is_not_submitted, article_edit_user_required, submission_authorised
 
 
 def manager(request):
@@ -22,7 +22,7 @@ def manager(request):
 @login_required
 @decorators.submission_is_enabled
 @article_is_not_submitted
-@user_can_edit_article
+@article_edit_user_required
 @submission_authorised
 def coversheet_upload(request, article_id):
     article = get_object_or_404(
